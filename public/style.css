@@ -51,6 +51,8 @@ main.wide { max-width: 1400px; }
    then links, ring nav, copyright on one wrapping row. */
 footer.pfs-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
 footer.pfs-footer .pfs-footer__inner { padding: 8px 20px 14px; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 6px 24px; }
+/* In a wrapping row the launch-directory strip (a size container) shrinks to nothing: give it its own line. */
+footer.pfs-footer .pfs-footer__strip { flex: 0 0 100%; min-width: 0; }
 .crumbs { font-size: .9rem; color: var(--muted); margin-bottom: 4px; }
 .crumbs a { color: var(--muted); }
 .crumbs .sep { margin: 0 6px; }
