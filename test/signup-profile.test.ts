@@ -38,7 +38,8 @@ describe('signup profile', () => {
     const w = world()
     const signup = await (await w.req('/signup')).text()
     for (const name of ['first_name', 'last_name', 'company_domain', 'job_title', 'linkedin_url']) expect(signup).toContain(`name="${name}"`)
-    expect(signup.match(/name="email"/g)?.length).toBe(1)
+    // The shared footer has its own newsletter email field; count the page's.
+    expect(signup.split('<footer')[0]!.match(/name="email"/g)?.length).toBe(1)
     expect(await (await w.req('/signin')).text()).not.toContain('name="first_name"')
     expect((await w.req('/vendor-profile.js')).headers.get('content-type')).toContain('javascript')
   })
