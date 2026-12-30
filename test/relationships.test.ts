@@ -246,7 +246,7 @@ describe('Family plan payment', () => {
     const tree = w.store.createTree(u.id, 'Fam')
     const page = await (await w.as(u).get(`/t/${tree.id}/plan`)).text()
     expect(page).not.toContain('name="chain"')
-    expect(page).not.toContain('name="email"')
+    expect(page.split('<footer')[0]).not.toContain('name="email"') // the shared footer's newsletter field is not ours
     const res = await w.as(u).post(`/t/${tree.id}/plan/checkout`)
     expect(res.headers.get('location')).toBe('https://coinpay.test/checkout/cs_1')
     expect(w.calls[0]!.url).toBe('https://coinpay.test/api/checkout/sessions')
